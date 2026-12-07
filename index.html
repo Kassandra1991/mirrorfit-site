@@ -26,6 +26,8 @@
     }
 
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 96px; }
+    #articles { scroll-margin-top: 150px; }
 
     body {
       background: var(--cream);
@@ -237,6 +239,59 @@
       font-size: 1.1rem;
       flex-shrink: 0;
       margin-top: 0.05rem;
+    }
+
+    /* ── ARTICLES ── */
+    .articles {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1rem 2rem 4.5rem;
+    }
+    .articles-intro {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--mid);
+      max-width: 520px;
+      margin-bottom: 1.8rem;
+    }
+    .article-list { border-top: 1px solid rgba(181,101,58,0.22); }
+    .article-link {
+      display: grid;
+      grid-template-columns: 2.4rem 1fr auto;
+      gap: 0.8rem 1rem;
+      align-items: center;
+      padding: 1.15rem 0.2rem;
+      border-bottom: 1px solid rgba(181,101,58,0.22);
+      text-decoration: none;
+      color: inherit;
+    }
+    .article-link:hover .article-link-title { color: var(--terracotta); }
+    .article-num {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--terracotta);
+    }
+    .article-link-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--charcoal);
+      transition: color .2s;
+    }
+    .article-link-dek {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--mid);
+    }
+    .article-go {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
     }
 
     /* ── DIVIDER ── */
@@ -468,8 +523,21 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      nav { padding: 1.2rem 1.6rem; }
-      .nav-links { gap: 1.2rem; }
+      nav {
+        flex-wrap: wrap;
+        row-gap: 0.65rem;
+        padding: 0.9rem 1.2rem 0.85rem;
+      }
+      .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.95rem;
+      }
+      .nav-links a {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
       .hero, .section { grid-template-columns: 1fr; }
       .hero-image, .section-image { height: 50vw; }
       .hero-image::after, .section-image::after,
@@ -482,6 +550,9 @@
       .section.reverse { direction: ltr; }
       .early-access { padding: 5rem 1.6rem; }
       .contact-section { padding: 4rem 1.6rem; }
+      .articles { padding: 0.5rem 1.6rem 3.2rem; }
+      .article-link { grid-template-columns: 1.8rem 1fr; }
+      .article-go { display: none; }
       footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.6rem; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
     }
@@ -494,6 +565,7 @@
     <a href="#" class="nav-logo">Mirror<span>Vibe</span></a>
     <div class="nav-links">
       <a href="#about">About</a>
+      <a href="#articles">Articles</a>
       <a href="#for-who">For Who</a>
       <a href="#early">Early Access</a>
       <a href="#contact">Contact</a>
@@ -556,6 +628,61 @@
           <span>Built-in habit support to help you stay consistent — even after day 30</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-text">from the reading list</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <!-- ARTICLES: add a guide by creating a page in guides/ and appending one link here. -->
+  <section class="articles" id="articles">
+    <p class="section-tag">Articles</p>
+    <h2 class="section-title">Questions people actually ask</h2>
+    <p class="articles-intro">Straight answers on face fitness, Botox, and what the research shows. New pieces are added to this list.</p>
+    <div class="article-list">
+      <a class="article-link" href="guides/botox-vs-face-fitness.html">
+        <span class="article-num">01</span>
+        <span>
+          <span class="article-link-title">Botox vs Face Fitness: what's the difference?</span>
+          <span class="article-link-dek">One blocks a muscle. The other trains it. The results are not the same.</span>
+        </span>
+        <span class="article-go">Read</span>
+      </a>
+      <a class="article-link" href="guides/natural-alternatives-to-botox.html">
+        <span class="article-num">02</span>
+        <span>
+          <span class="article-link-title">Natural alternatives to Botox</span>
+          <span class="article-link-dek">What has evidence, what only sounds like a substitute, and what to do first.</span>
+        </span>
+        <span class="article-go">Read</span>
+      </a>
+      <a class="article-link" href="guides/can-facial-exercises-improve-appearance.html">
+        <span class="article-num">03</span>
+        <span>
+          <span class="article-link-title">Can facial exercises improve facial appearance?</span>
+          <span class="article-link-dek">The study people quote, and the limits that usually get left out.</span>
+        </span>
+        <span class="article-go">Read</span>
+      </a>
+      <a class="article-link" href="guides/face-fitness-for-women-over-30.html">
+        <span class="article-num">04</span>
+        <span>
+          <span class="article-link-title">Face fitness for women over 30</span>
+          <span class="article-link-dek">Which layer of the face exercise can speak to, and which it cannot.</span>
+        </span>
+        <span class="article-go">Read</span>
+      </a>
+      <a class="article-link" href="guides/facial-exercises-for-beginners.html">
+        <span class="article-num">05</span>
+        <span>
+          <span class="article-link-title">Facial exercises for beginners</span>
+          <span class="article-link-dek">Three slow movements, how often, and how long to wait before judging.</span>
+        </span>
+        <span class="article-go">Read</span>
+      </a>
     </div>
   </section>
 
@@ -678,6 +805,7 @@
   <footer>
     <div class="footer-logo">Mirror<span>Vibe</span></div>
     <div class="footer-links">
+      <a href="#articles">Articles</a>
       <a href="terms.html">Terms of Use</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="mailto:support@mirrorvibe.pro">Contact</a>
